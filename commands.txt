@@ -1,0 +1,7 @@
+ D:\Server_flask\app> python app.py
+http://127.0.0.1:5000/api/query-performance
+http://127.0.0.1:5000/api/server-status #проверка статуса сервера
+http://127.0.0.1:5000/ #начальная страница
+http://127.0.0.1:5000/api/test-connection #проверка соединения к бд
+http://127.0.0.1:5000/api/get-connection-stats #вывод количества соединений
+http://127.0.0.1:5000/api/system-usage # Проверка загруженности CPU и памяти

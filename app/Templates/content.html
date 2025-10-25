@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+
+        <div class="container-fluid">
+            <!-- Логотип с текстом -->
+            <a class="navbar-brand" href="#">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="Monitoring App Logo" style="height: 40px;">
+                <span class="brand-text">Monitoring App</span>
+            </a>
+
+            <!-- Кнопка для сворачивания меню на мобильных устройствах -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Содержимое меню (будет сворачиваться на маленьких экранах) -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto d-flex align-items-center w-100">
+                    <li class="nav-item me-2">
+                        <button class="btn btn-secondary" onclick="downloadReport()">Скачать отчет</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#supportModal">Обратиться в техподдержку</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Модальное окно -->
+    <div class="modal fade" id="supportModal" tabindex="-1" aria-labelledby="supportModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="supportModalLabel">Обращение в техподдержку</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Формы отправки -->
+                    <div id="supportFormContainer">
+                        <form id="supportForm">
+                            <div class="mb-3">
+                                <label for="supportEmail" class="form-label">Ваш email</label>
+                                <input type="email" class="form-control" id="supportEmail" value="support@example.com" readonly>
+                            </div>
+                            <div class="mb-3">
+                                <label for="supportMessage" class="form-label">Сообщение</label>
+                                <textarea class="form-control" id="supportMessage" rows="4" placeholder="Введите текст обращения"></textarea>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">Отправить</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Сообщение о том, что сообщение отправлено -->
+                    <div id="supportConfirmation" class="text-center d-none">
+                        <p class="text-success">Ваше обращение успешно отправлено! Мы свяжемся с вами в ближайшее время.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <!-- Свойства подключения -->
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+            <div class="col">
+                <div class="card">
+                    <div class="card-header">
+                        Свойства подключения
+                    </div>
+                    <div class="card-body" id="notifications">
+                        <div id="connectionInfo">
+                            <p>Хост: <span id="dbHost"></span></p>
+                            <p>Порт: <span id="dbPort"></span></p>
+                            <p>База данных: <span id="dbName"></span></p>
+                            <p>Пользователь: <span id="dbUser"></span></p>
+                            <button class="btn btn-primary" id="editConnectionBtn">Изменить</button>
+                        </div>
+                        <!-- Мини окно для редактирования -->
+                        <div class="connectionInfo" id="editConnectionForm" style="display: none"> 
+                            <h5>Редактировать подключение</h5>
+                            <form id="connectionForm">
+                                <div class="mb-3">
+                                    <label for="host" class="form-label">Хост</label>
+                                    <input type="text" class="form-control" id="host" value="localhost">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="port" class="form-label">Порт</label>
+                                    <input type="text" class="form-control" id="port" value="5432">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="dbName" class="form-label">База данных</label>
+                                    <input type="text" class="form-control" id="databasename" value="my_database">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="user" class="form-label">Пользователь</label>
+                                    <input type="text" class="form-control" id="user" value="admin">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="password" class="form-label">Пароль</label>
+                                    <input type="password" class="form-control" id="password">
+                                </div>
+                                <button type="submit" class="btn btn-success">Сохранить</button>
+                                <button type="button" class="btn btn-secondary" id="cancelEditBtn">Отмена</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Статус серверов -->
+            <div class="col">
+                <div class="card">
+                    <div class="card-header">
+                        Статус серверов
+                    </div>
+                    <div class="card-body">
+                        <div id="response" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Статистика подключения к базе данных -->
+            <div class="col">
+                <div class="card">
+                    <div class="card-header">
+                        Статистика подключения к базе данных
+                    </div>
+                    <div class="card-body">
+                        <div id="connectionStats" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Статистика использования системы -->
+            <div class="col">
+                <div class="card">
+                    <div class="card-header">
+                        Статистика использования системы
+                    </div>
+                    <div class="card-body">
+                        <div id="systemUsage" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Статистика производительности запросов -->
+        <div class="card">
+            <div class="card-header">
+                Производительность запросов
+            </div>
+            <div class="card-body">
+                <div id="queryPerformance" class="mt-3"></div>
+            </div>
+        </div>
+        
+        <!-- Переключатель для смены фона -->
+        <div class="toggle-background">
+            <div class="toggle-container">
+                <span class="me-2 text-white">Смена фона</span> <!-- Белый текст с отступом -->
+                <input type="checkbox" id="themeToggle">
+                <label for="themeToggle"></label>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer bg-dark text-light py-2">
+        <div class="container">
+            <div class="d-flex justify-content-between flex-wrap">
+                <!-- Полезные ссылки -->
+                <div>
+                    <h6>Полезные ссылки</h6>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="/faq" class="text-light small">Часто задаваемые вопросы</a></li>
+                        <li><a href="/docs" class="text-light small">Документация</a></li>
+                    </ul>
+                </div>
+                <!-- Контакты -->
+                <div>
+                    <h6>Контакты</h6>
+                    <ul class="list-unstyled mb-0">
+                        <li><span class="small">support@webapp.com</span></li>
+                        <li><span class="small">+1 234 567 890</span></li>
+                    </ul>
+                </div>
+                <!-- Социальные сети -->
+                <div>
+                    <h6>Мы в соцсетях</h6>
+                    <ul class="list-inline mb-0">
+                        <li class="list-inline-item"><a href="#" class="text-light small">Vk</a></li>
+                        <li class="list-inline-item"><a href="#" class="text-light small">Tg</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        const themeToggle = document.querySelector('#themeToggle');
+        themeToggle.addEventListener('change', function () {
+            if (themeToggle.checked) {
+                document.body.classList.add('dark-background');
+            } else {
+                document.body.classList.remove('dark-background');
+            }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

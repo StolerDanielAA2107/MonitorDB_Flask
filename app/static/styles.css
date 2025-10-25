@@ -1,0 +1,392 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(to bottom right, rgba(0, 204, 255, 0.4), rgba(204, 0, 255, 0.4), rgba(0, 204, 255, 0.4));
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    min-height: 100vh;
+    margin: 0;
+    padding-top: 56px;
+}
+
+    body.dark-background {
+        background: linear-gradient(to bottom right, rgba(0, 0, 50, 0.8), rgba(50, 0, 50, 0.8), rgba(100, 0, 0, 0.8), rgba(0, 50, 0, 0.8), rgba(0, 0, 0, 0.8));
+        background-size: 400% 400%;
+        animation: gradientShift 15s ease infinite;
+    }
+
+.toggle-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1050; /* Устанавливаем переключатель поверх других элементов */
+}
+
+.toggle-container input {
+    display: none;
+}
+
+.toggle-container label {
+    width: 60px;
+    height: 30px;
+    background-color: #007BFF;
+    border-radius: 50px;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.toggle-container label:before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    background-color: white;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.toggle-container input:checked + label {
+    background-color: #28a745;
+}
+
+.toggle-container input:checked + label:before {
+    transform: translateX(30px);
+}
+
+/* Стили для блока с техподдержкой */
+.support-section {
+    margin-top: 30px;
+}
+
+/* Добавим отступы для переключателя */
+.toggle-background {
+    margin-top: 50px;
+    display: flex;
+    align-items: center;
+}
+
+.toggle-text-container {
+    display: flex;
+    align-items: center;
+    margin-left: 10px;
+}
+.toggle-text {
+    background-color: #007BFF;
+    color: white;
+    font-size: 14px;
+    padding: 5px 15px;
+    border-radius: 50px;
+    margin-right: 10px;
+}
+
+
+.toggle-background {
+    margin-top: 50px;
+    display: flex;
+    align-items: center;
+}
+/* Определение анимации для плавного изменения градиента */
+@keyframes gradientShift {
+    0% {
+        background: linear-gradient(to bottom right, rgba(0, 150, 255, 0.2), rgba(150, 0, 204, 0.2), rgba(0, 150, 255, 0.2));
+        background-position: 0% 50%;
+    }
+
+    25% {
+        background: linear-gradient(to bottom right, rgba(255, 0, 0, 0.4), /* Красный */
+        rgba(255, 165, 0, 0.4), /* Оранжевый */
+        rgba(0, 255, 0, 0.4)); /* Зеленый */
+        background-position: 50% 50%;
+    }
+
+    50% {
+        background: linear-gradient(to bottom right, rgba(0, 255, 255, 0.4), /* Голубой */
+        rgba(75, 0, 130, 0.4), /* Индиго */
+        rgba(255, 0, 255, 0.4)); /* Фиолетовый */
+        background-position: 100% 50%;
+    }
+
+    75% {
+        background: linear-gradient(to bottom right, rgba(0, 0, 0, 0.4), /* Черный */
+        rgba(128, 0, 128, 0.4), /* Темно-фиолетовый */
+        rgba(255, 99, 71, 0.4)); /* Томато */
+        background-position: 50% 50%;
+    }
+
+    100% {
+        background: linear-gradient(to bottom right, rgba(0, 150, 255, 0.2), rgba(150, 0, 204, 0.2), rgba(0, 150, 255, 0.2));
+        background-position: 0% 50%;
+    }
+}
+
+/* Стиль для card-body */
+.card-body {
+    transition: background-color 0.3s ease;
+    background-color: #ffffff; /* Цвет фона карточки */
+}
+
+
+/* Стиль для card */
+.card {
+    margin-top: 20px; /* Отступ сверху */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+/* Стиль для card-header */
+.card-header {
+    background-color: #90EE90; /* Светло-зеленый фон заголовка */
+    color: #006400; /* Темно-зеленый текст */
+}
+
+/* Определение анимации для плавного переливания градиента */
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.custom-text {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.5rem; /* Увеличиваем размер шрифта */
+    color: #333; /* Цвет текста */
+    font-weight: 700; /* Жирный шрифт */
+    letter-spacing: 1px; /* Расстояние между буквами */
+    line-height: 1.6; /* Высота строки */
+}
+
+.navbar {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+    .navbar a {
+        color: white !important;
+    }
+
+.container {
+    max-width: 1000px;
+    margin-top: 20px;
+}
+
+
+.btn {
+    margin-top: 10px;
+}
+
+#response {
+    margin-top: 20px;
+    font-size: 1.1rem;
+}
+
+#performanceChart {
+    max-height: 300px;
+}
+
+.row-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: space-around;
+}
+
+.col-card {
+    flex: 1;
+    min-width: 250px;
+    max-width: 300px;
+}
+
+.brand-text {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600; /* Полужирный текст */
+    font-size: 1.5rem; /* Размер текста */
+    color: #ffffff; /* Белый цвет */
+    margin-left: 10px; /* Отступ от логотипа */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5); /* Легкая тень */
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+.scroll-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    padding: 15px;
+    font-size: 24px;
+    display: none;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+    .scroll-to-top:hover {
+        background-color: #0056b3;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .scroll-to-top i {
+        font-size: 20px; /* Размер стрелки */
+    }
+
+.footer {
+    font-size: 0.85rem; /* Уменьшенный размер шрифта */
+    padding: 10px 0; /* Меньшие отступы сверху и снизу */
+}
+
+    .footer h6 {
+        font-size: 1rem; /* Уменьшенный размер заголовка */
+        margin-bottom: 5px; /* Минимальный отступ снизу */
+    }
+
+    .footer ul {
+        padding-left: 0;
+        list-style: none;
+        margin-bottom: 0; /* Убираем лишние отступы */
+    }
+
+    .footer .list-inline-item {
+        margin-right: 10px;
+    }
+
+    .footer a {
+        text-decoration: none;
+        color: #f8f9fa;
+    }
+
+        .footer a:hover {
+            color: #ffc107; /* Подчёркивание и изменение цвета при наведении */
+        }
+
+#connectionStats {
+    margin-top: 20px;
+}
+/* Для маленьких экранов, кнопки будут располагаться друг под другом и по центру */
+@media (max-width: 768px) {
+    .navbar-nav {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+        .navbar-nav .nav-item {
+            width: 100%;
+            text-align: center;
+        }
+
+        .navbar-nav .btn {
+            width: 80%; /* Регулируем ширину кнопок для маленьких экранов */
+            margin-bottom: 10px; /* Отступ между кнопками */
+        }
+}
+
+.query-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    max-width: 200px; /* Ширина, до которой обрезать текст */
+    display: inline-block;
+}
+
+    .query-text.expanded {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: unset;
+    }
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f7f7f7;
+    color: #333;
+}
+
+.container {
+    margin-top: 50px;
+}
+
+.faq-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+    .faq-header h1 {
+        font-size: 36px;
+        font-weight: 700;
+    }
+
+.faq-item {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    padding: 20px;
+    transition: box-shadow 0.3s;
+}
+
+    .faq-item:hover {
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .faq-item h3 {
+        font-size: 22px;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    .faq-item p {
+        font-size: 16px;
+        margin-top: 10px;
+        display: none;
+        line-height: 1.6;
+    }
+
+    .faq-item.active p {
+        display: block;
+    }
+
+.back-btn {
+    margin-top: 30px;
+    text-align: center;
+}
+
+    .back-btn a {
+        text-decoration: none;
+        background-color: #007bff;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        font-size: 18px;
+    }
+
+    .back-btn a:hover {
+        background-color: #0056b3;
+    }
+

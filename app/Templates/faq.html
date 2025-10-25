@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Часто задаваемые вопросы</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="{{ url_for('static', filename='styles.css') }}" rel="stylesheet">
+    <!-- Подключаем Bootstrap 5 для стилей -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="Monitoring App Logo" style="height: 40px;">
+                <span class="brand-text">Monitoring App</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="faq-header">
+            <h1>Часто задаваемые вопросы</h1>
+            <p>Здесь вы найдете ответы на самые популярные вопросы, связанные с использованием нашего приложения.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Как подключиться к базе данных?</h3>
+            <p>Для подключения к базе данных используйте раздел настройки подключения на главной странице приложения. Убедитесь, что у вас есть правильные данные для подключения, такие как хост, порт, база данных и пользователь.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Как обратиться в техподдержку?</h3>
+            <p>Нажмите на кнопку "Обратиться в техподдержку" в меню приложения, заполните форму с вашим сообщением и отправьте. Наши специалисты свяжутся с вами в ближайшее время.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Какие данные собирает приложение?</h3>
+            <p>Приложение собирает информацию о состоянии базы данных, включая количество активных подключений, время отклика запросов, использование ресурсов и другие статистические данные, которые помогают в мониторинге и улучшении производительности системы.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Как скачать отчет?</h3>
+            <p>Для скачивания отчета нажмите на кнопку "Скачать отчет" в верхней панели. Отчет будет сформирован и предоставлен в виде файла для скачивания.</p>
+        </div>
+
+        <div class="back-btn">
+            <a href="/">На главную</a>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.faq-item h3').forEach((item) => {
+            item.addEventListener('click', () => {
+                const faqItem = item.parentElement;
+                faqItem.classList.toggle('active');
+            });
+        });
+    </script>
+
+    <!-- Подключаем Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+</body>
+</html>

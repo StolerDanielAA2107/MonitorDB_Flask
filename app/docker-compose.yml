@@ -1,0 +1,40 @@
+services: 
+  web:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app
+    environment:
+      - FLASK_ENV=development
+    command: python app.py
+    depends_on:
+      - postgres
+    networks:
+      - app_default  
+
+  postgres:
+    image: postgres:latest
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=postgres
+      - POSTGRES_HOST_AUTH_METHOD=trust
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data  
+      - ./extensions:/docker-entrypoint-initdb.d  
+    networks:
+      - app_default
+    command: |
+      bash -c "echo 'shared_preload_libraries = pg_stat_statements' >> /usr/share/postgresql/postgresql.conf.sample && \
+      echo 'pg_stat_statements.track = all' >> /usr/share/postgresql/postgresql.conf.sample && \
+      docker-entrypoint.sh postgres"  
+volumes:
+  pg_data:  
+    driver: local
+
+networks:
+  app_default:
+    driver: bridge

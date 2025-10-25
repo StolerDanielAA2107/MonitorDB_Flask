@@ -1,0 +1,146 @@
+from flask import Flask, jsonify, render_template
+import psycopg2
+import psutil
+from ping3 import ping
+
+app = Flask(__name__)
+
+# Функция домашней страницы
+@app.route('/')
+def index():
+    return render_template('HTMLPage1.html')
+
+# Функция для проверки статуса сервера (пинг) +
+def check_server_status(server_ip):
+    try:
+        response_time = ping(server_ip)
+        if response_time is None:
+            return "offline", None  
+        else:
+            return "online", f"{response_time * 1000:.2f}ms"  
+    except Exception as e:
+        print(f"Ошибка пинга сервера {server_ip}: {e}")
+        return "offline", None
+    
+# Функция которая, обрабатывает запрос на получение статуса серверов +
+@app.route('/api/server-status')
+def server_status():
+    server_ips = ["127.0.0.1","8.8.8.8"]  
+    servers = []
+    for ip in server_ips:
+        status, ping_time = check_server_status(ip)
+        servers.append({"name": ip, "status": status, "ping": ping_time})
+
+    return jsonify(servers)
+
+@app.route('/api/test-connection')
+def test_connection():
+    try:
+        # Подключение к базе данных
+        conn = psycopg2.connect(
+            dbname="postgres",
+            user="postgres",
+            password="postgres",
+            host="localhost",
+            port="5432"
+        )
+        print("Подключение к базе данных успешно!")
+        conn.close()  # Закрытие соединения
+        return jsonify({"message": "Подключение успешно!"})
+    except Exception as e:
+        print(f"Ошибка подключения: {e}")
+        return jsonify({"error": "Ошибка подключения к базе данных"}), 500
+
+#Функция вывода количества соединений
+@app.route('/api/get-connection-stats')
+def get_connection_stats():
+    conn = psycopg2.connect(
+        dbname="postgres",
+        user="postgres",
+        password="postgres",
+        host="localhost",
+        port="5432"
+    )
+    try:
+        query = """
+            SELECT
+                count(*) AS total_connections,
+                sum(CASE WHEN state = 'active' THEN 1 ELSE 0 END) AS active_connections,
+                sum(CASE WHEN state = 'idle' THEN 1 ELSE 0 END) AS idle_connections
+            FROM pg_stat_activity;
+        """
+        with conn.cursor() as cur:
+            cur.execute(query)
+            result = cur.fetchone()
+            return jsonify({
+                "total_connections": result[0],
+                "active_connections": result[1],
+                "idle_connections": result[2]
+            })
+    except Exception as e:
+        print(f"Ошибка выполнения запроса: {e}")
+        return jsonify({"error": "Ошибка выполнения запроса"}), 500
+    finally:
+        # Закрываем соединение
+        conn.close()
+
+# Функция вывода статистики CPU и memory
+@app.route('/api/system-usage')
+def get_system_usage():
+    cpu = psutil.cpu_percent(interval=1)
+    memory = psutil.virtual_memory().percent
+    return {
+        "cpu_usage": cpu,
+        "memory_usage": memory
+    }
+
+#Функция, которая выводит статистику по запросам
+@app.route('/api/query-performance')
+def query_performance():
+    conn = psycopg2.connect(
+        dbname="postgres",
+        user="postgres",
+        password="postgres",
+        host="localhost",
+        port="5432"
+    )
+    if conn:
+        try:
+            data = get_query_performance(conn)  
+            conn.close() 
+            return jsonify(data)
+        except Exception as e:
+            return jsonify({"error": str(e)}), 500
+    else:
+        return jsonify({"error": "Ошибка подключения к базе данных"}), 500
+
+def get_query_performance(conn):
+    query = """
+        SELECT
+            query,
+            calls,
+            total_exec_time,
+            mean_exec_time
+        FROM pg_stat_statements
+        ORDER BY total_exec_time DESC
+        LIMIT 5;
+    """
+    try:
+        with conn.cursor() as cur:
+            cur.execute(query)
+            rows = cur.fetchall()
+            return [
+                {
+                    "query": row[0],
+                    "calls": row[1],
+                    "total_exec_time": row[2],
+                    "mean_exec_time": row[3]
+                }
+                for row in rows
+            ]
+    except Exception as e:
+        print(f"Ошибка выполнения запроса: {e}")
+        return []
+    
+if __name__ == '__main__':
+    app.run(debug=True)
